@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narayaneeyam — Daśakams 1–3 & Transliteration Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #fcf7ee;
+      --paper-cream: #f7efe1;
+      --sienna: #a84e24;
+      --sienna-dark: #7d3616;
+      --gold: #c9973e;
+      --ink: #2b1d14;
+      --muted: #6e5a4b;
+      --highlight-bg: #fff1a8;
+      --highlight-border: #d9a000;
+      --bg-app: #eef0f3;
+      --sidebar-bg: #ffffff;
+      --border: #e2e4e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-sidebar-toggle {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-sidebar-toggle:hover { background: #f3f4f6; }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: #f1f2f4;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4b5563;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--sienna);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .btn-print {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #f9fafb; }
+
+    /* Left-Right Split Layout */
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 55px);
+    }
+
+    /* Left Pane (Table of Contents) */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 55px;
+      height: calc(100vh - 55px);
+      overflow-y: auto;
+    }
+
+    .sidebar.collapsed {
+      display: none;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b7280;
+      padding: 8px 10px 4px;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: #f5f3f0;
+    }
+
+    .nav-item.active {
+      background: #f9ebe3;
+      color: var(--sienna-dark);
+      font-weight: 600;
+    }
+
+    .nav-item .arrow {
+      font-size: 11px;
+      color: var(--sienna);
+      opacity: 0;
+    }
+    .nav-item.active .arrow {
+      opacity: 1;
+    }
+
+    .nav-sub {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 400;
+    }
+
+    /* Right Pane (Book Page Stage) */
+    .stage {
+      flex: 1;
+      padding: 28px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .book-page {
+      width: 7in;
+      min-height: 10in;
+      max-width: 100%;
+      background: var(--ivory);
+      box-shadow: 0 12px 36px rgba(43, 29, 20, 0.14);
+      padding: 0.48in;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .outer-frame {
+      flex: 1;
+      border: 2px solid var(--sienna);
+      padding: 5px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inner-frame {
+      flex: 1;
+      border: 1px solid var(--sienna);
+      padding: 28px 34px 40px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Corner filigree */
+    .corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      color: var(--sienna);
+    }
+    .corner.tl { top: 4px; left: 4px; }
+    .corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+    /* Headers */
+    .chapter-header {
+      text-align: center;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lotus-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--sienna);
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    .divider-flourish {
+      display: block;
+      margin: 8px auto 0;
+      width: 180px;
+      height: 12px;
+      color: var(--gold);
+    }
+
+    .sync-note {
+      text-align: center;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .shloka-block {
+      margin-bottom: 30px;
+      page-break-inside: avoid;
+    }
+
+    .shloka-header {
+      text-align: center;
+      margin: 14px 0 14px;
+      color: var(--sienna);
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Typography by script */
+    .lang-sa { font-family: 'Noto Serif Devanagari', serif; }
+    .lang-en { font-family: 'Noto Serif', Georgia, serif; }
+    .lang-ta { font-family: 'Noto Serif Tamil', 'Noto Sans Tamil', serif; }
+
+    .full-shloka {
+      font-size: 19px;
+      line-height: 1.9;
+      margin: 0 auto 14px;
+      color: #1c120c;
+    }
+    .lang-en .full-shloka { font-size: 16px; line-height: 1.75; }
+    .lang-ta .full-shloka { font-size: 16px; line-height: 2.0; }
+
+    .shloka-line { margin: 0; }
+
+    /* Padachheda Word-Split Box */
+    .split-box {
+      background: var(--paper-cream);
+      border-left: 4px solid var(--sienna);
+      border-top: 1px solid rgba(168, 78, 36, 0.25);
+      border-right: 1px solid rgba(168, 78, 36, 0.25);
+      border-bottom: 1px solid rgba(168, 78, 36, 0.25);
+      border-radius: 0 6px 6px 0;
+      padding: 13px 16px;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #2c1e16;
+    }
+    .lang-en .split-box { font-size: 14px; line-height: 1.75; }
+    .lang-ta .split-box { font-size: 14px; line-height: 1.95; }
+
+    /* Interactive Words */
+    .word {
+      display: inline;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      transition: background 0.12s ease;
+    }
+    .lang-sa .word:hover { background: rgba(201, 151, 62, 0.18); }
+    .lang-en .word, .lang-ta .word { cursor: default; }
+
+    .word.has-suggestion {
+      background: var(--highlight-bg);
+      border-bottom: 2px dashed var(--highlight-border);
+      padding: 1px 3px;
+    }
+
+    /* Transliteration Guide Styling */
+    .guide-intro {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #3a2a1e;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .guide-section-title {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sienna-dark);
+      margin: 20px 0 8px;
+      border-bottom: 1px solid rgba(168, 78, 36, 0.3);
+      padding-bottom: 4px;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      background: var(--paper-cream);
+    }
+
+    .guide-table th, .guide-table td {
+      border: 1px solid rgba(168, 78, 36, 0.28);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .guide-table th {
+      background: #efe2cd;
+      color: var(--sienna-dark);
+      font-weight: 600;
+    }
+
+    .guide-sa { font-family: 'Noto Serif Devanagari', serif; font-size: 16px; }
+    .guide-ta { font-family: 'Noto Serif Tamil', 'Noto Sans Tamil', serif; font-size: 16px; }
+    .guide-iast { font-family: 'Noto Serif', Georgia, serif; font-weight: 600; }
+
+    /* Colophon Ending Line */
+    .colophon {
+      margin-top: auto;
+      padding-top: 26px;
+      text-align: center;
+      color: var(--sienna-dark);
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 600;
+    }
+    .lang-en .colophon { font-size: 14.5px; }
+    .lang-ta .colophon { font-size: 14.5px; line-height: 1.95; }
+
+    /* Bottom Page Number */
+    .page-number {
+      position: absolute;
+      bottom: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ivory);
+      padding: 0 14px;
+      color: var(--sienna);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    /* Floating Popup Card */
+    .popup {
+      position: fixed;
+      z-index: 100;
+      background: #ffffff;
+      border: 1px solid #d6cfc7;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      padding: 14px 16px;
+      width: 270px;
+      font-family: 'Inter', system-ui, sans-serif;
+      display: none;
+    }
+    .popup.open { display: block; }
+
+    .popup-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .popup-close {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .popup-row { font-size: 13px; margin-bottom: 8px; color: #374151; }
+    .popup-word { font-family: 'Noto Serif Devanagari', serif; font-size: 16px; font-weight: 600; }
+    .popup-word.suggested { color: var(--sienna); }
+    .popup-input {
+      width: 100%;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 16px;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin: 6px 0 10px;
+    }
+    .popup-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-approve, .btn-suggest {
+      flex: 1; background: var(--sienna); color: #ffffff; border: none;
+      border-radius: 6px; padding: 7px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-approve:hover, .btn-suggest:hover { background: var(--sienna-dark); }
+    .btn-reject {
+      flex: 1; background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb;
+      border-radius: 6px; padding: 7px 10px; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .btn-reject:hover { background: #e5e7eb; }
+    .sync-hint { font-size: 11px; color: #6b7280; margin-top: 8px; line-height: 1.4; }
+
+    /* Print Styles */
+    @media print {
+      @page { size: 7in 10in; margin: 0; }
+      body { background: var(--ivory); }
+      .topbar, .sidebar, .popup, .sync-note { display: none !important; }
+      .layout { display: block; }
+      .stage { padding: 0; }
+      .book-page { box-shadow: none; width: 7in; min-height: 10in; }
+      .word.has-suggestion { background: transparent !important; border-bottom: none !important; padding: 0 !important; }
+    }
+
+    @media (max-width: 820px) {
+      .layout { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .book-page { width: 100%; min-height: auto; padding: 14px; }
+      .inner-frame { padding: 18px 14px 28px; }
+      .full-shloka { font-size: 16.5px; }
+      .split-box { font-size: 14px; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="toggleSidebar" class="btn-sidebar-toggle" title="Show/hide menu">☰ Menu</button>
+      <div class="topbar-title">Narayaneeyam</div>
+    </div>
+    <div class="topbar-right">
+      <div class="tab-group" id="langTabs" role="tablist">
+        <button class="tab-btn active" data-lang="sa">Sanskrit</button>
+        <button class="tab-btn" data-lang="en">English (IAST)</button>
+        <button class="tab-btn" data-lang="ta">Tamil</button>
+      </div>
+      <button class="btn-print" onclick="window.print()">Print 7×10</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Pane: Transliteration Guide + Daśakams -->
+    <aside id="sidebar" class="sidebar" aria-label="Contents">
+      <button class="nav-item" data-view="guide">
+        <span>Transliteration Guide</span>
+        <span class="arrow">◀</span>
+      </button>
+
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Daśakams</div>
+
+      <div id="dasakamNavList"></div>
+    </aside>
+
+    <!-- Right Pane: 7" x 10" Golden Lotus Book Page -->
+    <main class="stage">
+      <div id="bookPage" class="book-page lang-sa">
+        <div class="outer-frame">
+          <div class="inner-frame">
+            <!-- Filigree Corners -->
+            <svg class="corner tl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M2 22 C2 10, 10 2, 22 2 M6 14 C10 14, 14 10, 14 6 M2 8 L8 2" />
+              <circle cx="8" cy="8" r="1.8" fill="currentColor" />
+            </svg>
+            <svg class="corner tr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M2 22 C2 10, 10 2, 22 2 M6 14 C10 14, 14 10, 14 6 M2 8 L8 2" />
+              <circle cx="8" cy="8" r="1.8" fill="currentColor" />
+            </svg>
+            <svg class="corner bl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M2 22 C2 10, 10 2, 22 2 M6 14 C10 14, 14 10, 14 6 M2 8 L8 2" />
+              <circle cx="8" cy="8" r="1.8" fill="currentColor" />
+            </svg>
+            <svg class="corner br" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M2 22 C2 10, 10 2, 22 2 M6 14 C10 14, 14 10, 14 6 M2 8 L8 2" />
+              <circle cx="8" cy="8" r="1.8" fill="currentColor" />
+            </svg>
+
+            <!-- Header -->
+            <div class="chapter-header">
+              <div class="lotus-row">
+                <span aria-hidden="true">❧</span>
+                <span id="chapterTitle">॥ दशकम् १ ॥</span>
+                <span aria-hidden="true">☙</span>
+              </div>
+              <svg class="divider-flourish" viewBox="0 0 180 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M4 6 H76 M104 6 H176" />
+                <circle cx="90" cy="6" r="3" fill="currentColor" />
+              </svg>
+            </div>
+
+            <div id="syncNote" class="sync-note">Click any word in Sanskrit to suggest a correction (auto-syncs all 6 places)</div>
+
+            <!-- Dynamic Content -->
+            <div id="contentContainer"></div>
+
+            <!-- Colophon Ending Line -->
+            <div id="colophon" class="colophon"></div>
+
+            <!-- Page Number -->
+            <div id="pageNumber" class="page-number">१</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Word Correction / Approval Popup -->
+  <div id="popup" class="popup" role="dialog" aria-modal="false">
+    <div class="popup-title">
+      <span id="popupTitle">Suggest Correction</span>
+      <button id="popupClose" class="popup-close" aria-label="Close">×</button>
+    </div>
+    <div id="popupBody"></div>
+  </div>
+
+  <script src="data/dasakams-list.js"></script>
+  <script src="data/dasakam-01.js"></script>
+  <script src="data/dasakam-02.js"></script>
+  <script src="data/dasakam-03.js"></script>
+  <script>
+    let currentView = '1'; // 'guide' or '1', '2', '3'
+    let currentLang = 'sa';
+
+    const DATA = window.DASAKAMS_DATA || {};
+    const LIST = window.DASAKAMS_LIST || [];
+    const navListEl = document.getElementById('dasakamNavList');
+    LIST.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-item' + (idx === 0 ? ' active' : '');
+      btn.dataset.view = item.id;
+      btn.innerHTML = `<span>${item.label} <span class="nav-sub">${item.sub}</span></span><span class="arrow">◀</span>`;
+      navListEl.appendChild(btn);
+    });
+    if (LIST.length > 0) currentView = LIST[0].id;
+const suggestions = {
+      '1:9:full:2:0': { original: 'अङ्गासङ्गा', suggested: 'अङ्गासङ्गाः', pairId: '1:9:split:2:0' },
+      '1:9:split:2:0': { original: 'अङ्गासङ्गाः', suggested: 'अङ्गासङ्गाः', pairId: '1:9:full:2:0' },
+      '2:9:full:0:2': { original: 'स्वयं', suggested: 'स्वयम्', pairId: '2:9:split:0:6' },
+      '2:9:split:0:6': { original: 'स्वयं-', suggested: 'स्वयम्', pairId: '2:9:full:0:2' },
+      '3:9:full:1:0': { original: 'शीतवाष्पभरप्लुतः', suggested: 'शीतबाष्पभरप्लुतः', pairId: '3:9:split:1:0' },
+      '3:9:split:1:0': { original: 'शीतवाष्पभरप्लुतः', suggested: 'शीतबाष्पभरप्लुतः', pairId: '3:9:full:1:0' },
+      '3:9:full:1:1': { original: 'नतिनुतिनिषेवा', suggested: 'नतिनुतिनिषेवाः', pairId: '3:9:split:1:2' },
+      '3:9:split:1:2': { original: 'नतिनुतिनिषेवाः', suggested: 'नतिनुतिनिषेवाः', pairId: '3:9:full:1:1' }
+    };
+
+    // Devanagari -> IAST
+    const IAST_DIGITS = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+    const IAST_VOWELS = {
+      'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ॠ':'ṝ','ऌ':'ḷ',
+      'ए':'e','ऐ':'ai','ओ':'o','औ':'au'
+    };
+    const IAST_MATRAS = {
+      'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','ॄ':'ṝ','ॢ':'ḷ',
+      'े':'e','ै':'ai','ो':'o','ौ':'au'
+    };
+    const IAST_CONSONANTS = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ',
+      'च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ',
+      'ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ',
+      'त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m',
+      'य':'y','र':'r','ल':'l','व':'v',
+      'श':'ś','ष':'ṣ','स':'s','ह':'h','ळ':'ḷ'
+    };
+
+    function toIAST(text) {
+      let out = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (IAST_CONSONANTS[ch]) {
+          out += IAST_CONSONANTS[ch];
+          if (next === '्') { i++; }
+          else if (IAST_MATRAS[next]) { out += IAST_MATRAS[next]; i++; }
+          else { out += 'a'; }
+        } else if (IAST_VOWELS[ch]) { out += IAST_VOWELS[ch]; }
+        else if (ch === 'ं') { out += 'ṁ'; }
+        else if (ch === 'ः') { out += 'ḥ'; }
+        else if (ch === 'ॐ') { out += 'oṁ'; }
+        else if (IAST_DIGITS[ch]) { out += IAST_DIGITS[ch]; }
+        else if (ch === '।') { out += '|'; }
+        else if (ch === '॥') { out += '||'; }
+        else { out += ch; }
+      }
+      return out;
+    }
+
+    // Devanagari -> Tamil (superscript emitted AFTER matra/pulli)
+    const TA_VOWELS = {
+      'अ':'அ','आ':'ஆ','इ':'இ','ई':'ஈ','उ':'உ','ऊ':'ஊ','ऋ':'ரு','ॠ':'ரூ',
+      'ए':'ஏ','ऐ':'ஐ','ओ':'ஓ','औ':'ஔ'
+    };
+    const TA_MATRAS = {
+      'ा':'ா','ि':'ி','ी':'ீ','ु':'ு','ू':'ூ','ृ':'்ரு','ॄ':'்ரூ',
+      'े':'ே','ै':'ை','ो':'ோ','ौ':'ௌ'
+    };
+    const TA_CONSONANTS = {
+      'क':['க',''], 'ख':['க','²'], 'ग':['க','³'], 'घ':['க','⁴'], 'ङ':['ங',''],
+      'च':['ச',''], 'छ':['ச','²'], 'ज':['ஜ',''], 'झ':['ஜ','²'], 'ञ':['ஞ',''],
+      'ट':['ட',''], 'ठ':['ட','²'], 'ड':['ட','³'], 'ढ':['ட','⁴'], 'ण':['ண',''],
+      'त':['த',''], 'थ':['த','²'], 'द':['த','³'], 'ध':['த','⁴'], 'न':['ந',''],
+      'प':['ப',''], 'फ':['ப','²'], 'ब':['ப','³'], 'भ':['ப','⁴'], 'म':['ம',''],
+      'य':['ய',''], 'र':['ர',''], 'ल':['ல',''], 'व':['வ',''],
+      'श':['ஶ',''], 'ष':['ஷ',''], 'स':['ஸ',''], 'ह':['ஹ',''], 'ळ':['ள','']
+    };
+
+    function toTamil(text) {
+      let out = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (TA_CONSONANTS[ch]) {
+          const [base, sup] = TA_CONSONANTS[ch];
+          if (next === '्') { out += base + '்' + sup; i++; }
+          else if (next === 'ृ') { out += base + '்ரு' + sup; i++; }
+          else if (next === 'ॄ') { out += base + '்ரூ' + sup; i++; }
+          else if (TA_MATRAS[next]) { out += base + TA_MATRAS[next] + sup; i++; }
+          else { out += base + sup; }
+        } else if (TA_VOWELS[ch]) { out += TA_VOWELS[ch]; }
+        else if (ch === 'ं') { out += 'ம்'; }
+        else if (ch === 'ः') { out += ':'; }
+        else if (ch === 'ॐ') { out += 'ஓம்'; }
+        else if (IAST_DIGITS[ch]) { out += IAST_DIGITS[ch]; }
+        else { out += ch; }
+      }
+      return out;
+    }
+
+    function formatText(text, lang) {
+      if (lang === 'en') return toIAST(text);
+      if (lang === 'ta') return toTamil(text);
+      return text;
+    }
+
+    function normalizeWord(w) {
+      return w.replace(/[-।॥ःं]/g, '').trim();
+    }
+
+    function findMatchInOpposite(sourceKey, rawWord) {
+      const [d, sIdx, section] = sourceKey.split(':');
+      const oppSection = section === 'full' ? 'split' : 'full';
+      const oppLines = DATA[d].shlokas[Number(sIdx)][oppSection];
+      const targetNorm = normalizeWord(rawWord);
+      if (!targetNorm) return null;
+
+      for (let r = 0; r < oppLines.length; r++) {
+        for (let c = 0; c < oppLines[r].length; c++) {
+          const candidate = oppLines[r][c];
+          if (candidate === '।' || candidate === '॥' || /^[०-९]+$/.test(candidate)) continue;
+          if (normalizeWord(candidate) === targetNorm) {
+            return `${d}:${sIdx}:${oppSection}:${r}:${c}`;
+          }
+        }
+      }
+      return null;
+    }
+
+    function getWordRef(key) {
+      const [d, sIdx, section, r, c] = key.split(':');
+      const lines = DATA[d].shlokas[Number(sIdx)][section];
+      return { lines, r: Number(r), c: Number(c) };
+    }
+
+    function renderGuide() {
+      const page = document.getElementById('bookPage');
+      page.className = 'book-page lang-en';
+      document.getElementById('chapterTitle').textContent = 'Transliteration Guide';
+      document.getElementById('syncNote').textContent = 'Pronunciation key for English (IAST) and Tamil superscript notation';
+      document.getElementById('pageNumber').textContent = 'i';
+      document.getElementById('colophon').innerHTML = '<div>श्री हरये नमः । श्रीकृष्णार्पणमस्तु ।</div>';
+
+      const container = document.getElementById('contentContainer');
+      container.innerHTML = `
+        <p class="guide-intro">
+          Sanskrit is the single source of truth in this edition. Use the reference tables below to read the English (IAST) diacritics and Tamil superscript consonant numbers accurately.
+        </p>
+
+        <div class="guide-section-title">1. Key English (IAST) Consonants &amp; Marks</div>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Sanskrit</th><th>IAST</th><th>How to Pronounce</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="guide-sa">च</td><td class="guide-iast">c</td><td>Pronounced like <em>ch</em> in <em>children</em></td><td><em>citta</em> (चित्त)</td></tr>
+            <tr><td class="guide-sa">छ</td><td class="guide-iast">ch</td><td>Aspirated <em>ch</em> with a breath of air</td><td><em>chāyā</em> (छाया)</td></tr>
+            <tr><td class="guide-sa">श</td><td class="guide-iast">ś</td><td>Soft <em>sh</em> (tongue near palate)</td><td><em>śānti</em> (शान्ति)</td></tr>
+            <tr><td class="guide-sa">ष</td><td class="guide-iast">ṣ</td><td>Retroflex <em>sh</em> (tongue curled back)</td><td><em>viṣṇu</em> (विष्णु)</td></tr>
+            <tr><td class="guide-sa">ं</td><td class="guide-iast">ṁ</td><td>Anusvāra (nasal <em>m</em> sound)</td><td><em>oṁ</em> (ॐ)</td></tr>
+            <tr><td class="guide-sa">ः</td><td class="guide-iast">ḥ</td><td>Visarga (soft echo breath after vowel)</td><td><em>namaḥ</em> (नमः)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="guide-section-title">2. Tamil Superscript Consonant Numbers</div>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Group</th><th>1 (Plain)</th><th>2 (Aspirated)</th><th>3 (Voiced)</th><th>4 (Voiced Asp.)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ka varga</strong></td>
+              <td class="guide-ta">க <span class="guide-sa">(क)</span></td>
+              <td class="guide-ta">க² <span class="guide-sa">(ख)</span></td>
+              <td class="guide-ta">க³ <span class="guide-sa">(ग)</span></td>
+              <td class="guide-ta">க⁴ <span class="guide-sa">(घ)</span></td>
+            </tr>
+            <tr>
+              <td><strong>ca varga</strong></td>
+              <td class="guide-ta">ச <span class="guide-sa">(च)</span></td>
+              <td class="guide-ta">ச² <span class="guide-sa">(छ)</span></td>
+              <td class="guide-ta">ஜ <span class="guide-sa">(ज)</span></td>
+              <td class="guide-ta">ஜ² <span class="guide-sa">(झ)</span></td>
+            </tr>
+            <tr>
+              <td><strong>ṭa varga</strong></td>
+              <td class="guide-ta">ட <span class="guide-sa">(ट)</span></td>
+              <td class="guide-ta">ட² <span class="guide-sa">(ठ)</span></td>
+              <td class="guide-ta">ட³ <span class="guide-sa">(ड)</span></td>
+              <td class="guide-ta">ட⁴ <span class="guide-sa">(ढ)</span></td>
+            </tr>
+            <tr>
+              <td><strong>ta varga</strong></td>
+              <td class="guide-ta">த <span class="guide-sa">(त)</span></td>
+              <td class="guide-ta">த² <span class="guide-sa">(थ)</span></td>
+              <td class="guide-ta">த³ <span class="guide-sa">(द)</span></td>
+              <td class="guide-ta">த⁴ <span class="guide-sa">(ध)</span></td>
+            </tr>
+            <tr>
+              <td><strong>pa varga</strong></td>
+              <td class="guide-ta">ப <span class="guide-sa">(प)</span></td>
+              <td class="guide-ta">ப² <span class="guide-sa">(फ)</span></td>
+              <td class="guide-ta">ப³ <span class="guide-sa">(ब)</span></td>
+              <td class="guide-ta">ப⁴ <span class="guide-sa">(भ)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="guide-section-title">3. Tamil Visarga</div>
+        <table class="guide-table">
+          <tbody>
+            <tr>
+              <td class="guide-sa">ः</td>
+              <td class="guide-ta">:</td>
+              <td>Rendered as a colon (<strong>:</strong>) after the syllable so Tamil fonts display cleanly without missing-symbol squares (e.g., <span class="guide-ta">ஶ்லோக:</span>).</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderDasakam() {
+      const d = DATA[currentView];
+      const page = document.getElementById('bookPage');
+      page.className = `book-page lang-${currentLang}`;
+
+      document.getElementById('chapterTitle').textContent = formatText(d.title, currentLang);
+      document.getElementById('pageNumber').textContent = formatText(d.page, currentLang);
+      document.getElementById('syncNote').textContent = currentLang === 'sa'
+        ? 'Click any word in Sanskrit to suggest a correction (auto-syncs all 6 places)'
+        : 'Auto-synced from Sanskrit — switch to Sanskrit to edit';
+
+      const container = document.getElementById('contentContainer');
+      container.innerHTML = '';
+
+      d.shlokas.forEach((shloka, sIdx) => {
+        const block = document.createElement('div');
+        block.className = 'shloka-block';
+
+        const header = document.createElement('div');
+        header.className = 'shloka-header';
+        header.innerHTML = `<span aria-hidden="true">↠</span><span>${formatText('॥ श्लोकः ' + shloka.num + ' ॥', currentLang)}</span><span aria-hidden="true">↞</span>`;
+        block.appendChild(header);
+
+        const fullEl = document.createElement('div');
+        fullEl.className = 'full-shloka';
+        shloka.full.forEach((line, r) => {
+          const p = document.createElement('p');
+          p.className = 'shloka-line';
+          line.forEach((word, c) => {
+            const key = `${currentView}:${sIdx}:full:${r}:${c}`;
+            const span = document.createElement('span');
+            span.className = 'word' + (suggestions[key] ? ' has-suggestion' : '');
+            span.textContent = formatText(word, currentLang);
+            if (currentLang === 'sa') {
+              span.addEventListener('click', (e) => openPopup(e, key, word));
+            }
+            p.appendChild(span);
+            if (c < line.length - 1) p.appendChild(document.createTextNode(' '));
+          });
+          fullEl.appendChild(p);
+        });
+        block.appendChild(fullEl);
+
+        const splitEl = document.createElement('div');
+        splitEl.className = 'split-box';
+        shloka.split.forEach((line, r) => {
+          const div = document.createElement('div');
+          line.forEach((word, c) => {
+            const key = `${currentView}:${sIdx}:split:${r}:${c}`;
+            const span = document.createElement('span');
+            span.className = 'word' + (suggestions[key] ? ' has-suggestion' : '');
+            span.textContent = formatText(word, currentLang);
+            if (currentLang === 'sa') {
+              span.addEventListener('click', (e) => openPopup(e, key, word));
+            }
+            div.appendChild(span);
+            if (c < line.length - 1) div.appendChild(document.createTextNode(' '));
+          });
+          splitEl.appendChild(div);
+        });
+        block.appendChild(splitEl);
+
+        container.appendChild(block);
+      });
+
+      const colEl = document.getElementById('colophon');
+      colEl.innerHTML = d.colophon.map(l => `<div>${formatText(l, currentLang)}</div>`).join('');
+    }
+
+    function render() {
+      if (currentView === 'guide') {
+        renderGuide();
+      } else {
+        renderDasakam();
+      }
+    }
+
+    function openPopup(event, key, word) {
+      event.stopPropagation();
+      const popup = document.getElementById('popup');
+      const title = document.getElementById('popupTitle');
+      const body = document.getElementById('popupBody');
+      const existing = suggestions[key];
+
+      if (existing) {
+        title.textContent = 'Review Suggestion';
+        body.innerHTML = `
+          <div class="popup-row">Original: <strong class="popup-word">${existing.original}</strong></div>
+          <div class="popup-row">Suggested: <strong class="popup-word suggested">${existing.suggested}</strong></div>
+          <div class="popup-actions">
+            <button class="btn-approve" id="btnApprove">Approve</button>
+            <button class="btn-reject" id="btnReject">Reject</button>
+          </div>
+          <div class="sync-hint">${existing.pairId ? 'Applies to both Full Shloka & Word-Split, and auto-updates English (IAST) & Tamil.' : 'Auto-updates English (IAST) & Tamil.'}</div>
+        `;
+        document.getElementById('btnApprove').onclick = () => {
+          const { lines, r, c } = getWordRef(key);
+          lines[r][c] = existing.suggested;
+          if (existing.pairId) {
+            const pair = getWordRef(existing.pairId);
+            pair.lines[pair.r][pair.c] = existing.suggested;
+            delete suggestions[existing.pairId];
+          }
+          delete suggestions[key];
+          closePopup();
+          render();
+        };
+        document.getElementById('btnReject').onclick = () => {
+          if (existing.pairId) delete suggestions[existing.pairId];
+          delete suggestions[key];
+          closePopup();
+          render();
+        };
+      } else {
+        title.textContent = 'Suggest Correction';
+        const pairKey = findMatchInOpposite(key, word);
+        body.innerHTML = `
+          <div class="popup-row">Original: <strong class="popup-word">${word}</strong></div>
+          <input type="text" id="suggestInput" class="popup-input" value="${word}" />
+          <div class="popup-actions">
+            <button class="btn-suggest" id="btnSuggest">Suggest</button>
+            <button class="btn-reject" id="btnCancel">Cancel</button>
+          </div>
+          <div class="sync-hint">${pairKey ? 'Linked match found in opposite section — both will highlight in yellow.' : 'Original stays safe until approved.'}</div>
+        `;
+        const input = document.getElementById('suggestInput');
+        setTimeout(() => input.focus(), 20);
+        document.getElementById('btnSuggest').onclick = () => {
+          const newVal = input.value.trim();
+          if (newVal && newVal !== word) {
+            suggestions[key] = { original: word, suggested: newVal, pairId: pairKey || null };
+            if (pairKey) {
+              const pRef = getWordRef(pairKey);
+              suggestions[pairKey] = {
+                original: pRef.lines[pRef.r][pRef.c],
+                suggested: newVal,
+                pairId: key
+              };
+            }
+          }
+          closePopup();
+          render();
+        };
+        document.getElementById('btnCancel').onclick = closePopup;
+      }
+
+      const rect = event.target.getBoundingClientRect();
+      popup.classList.add('open');
+      const pw = popup.offsetWidth || 270;
+      const ph = popup.offsetHeight || 160;
+      let left = rect.right + 12;
+      let top = rect.top - 10;
+      if (left + pw > window.innerWidth - 16) left = Math.max(12, rect.left - pw - 12);
+      if (top + ph > window.innerHeight - 16) top = Math.max(12, window.innerHeight - ph - 16);
+      if (top < 60) top = 60;
+      popup.style.left = `${left}px`;
+      popup.style.top = `${top}px`;
+    }
+
+    function closePopup() {
+      document.getElementById('popup').classList.remove('open');
+    }
+
+    document.getElementById('popupClose').onclick = closePopup;
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#popup') && !e.target.classList.contains('word')) {
+        closePopup();
+      }
+    });
+
+    // Left pane navigation
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        closePopup();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Language tabs
+    document.querySelectorAll('#langTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#langTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLang = btn.dataset.lang;
+        closePopup();
+        render();
+      });
+    });
+
+    // Toggle sidebar
+    document.getElementById('toggleSidebar').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+
+    render();
+  </script>
+</body>
+</html>
